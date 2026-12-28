@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crimson's Challenge List — Extreme Demon Rankings</title>
+<title>Crimson's Challenge List — Geometry Dash Rankings</title>
 <meta name="theme-color" content="#0b090b">
-<meta name="description" content="Crimson's Challenge List — a custom Geometry Dash extreme demon leaderboard.">
+<meta name="description" content="Crimson's Challenge List — a custom Geometry Dash challenge leaderboard.">
 <style>
 :root{--bg:#09090b;--panel:#141417;--panel2:#1b1b20;--red:#e3263b;--red2:#ff5367;--line:#303036;--muted:#a4a4ad;--white:#f5f5f7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4a101c 0,transparent 43%),radial-gradient(ellipse at 100% 55%,#1b0b10 0,transparent 35%),var(--bg);color:var(--white);font:15px/1.55 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
@@ -20,37 +20,73 @@ button,.nav a{border:1px solid var(--line);background:#19191e;color:var(--white)
 <body>
 <header><div class="nav"><div class="brand"><div class="mark">C</div> CRIMSON'S CHALLENGE LIST</div><nav><a href="#rankings">Rankings</a><a href="#manage">Manage list</a><a href="#about">About</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">Independent community leaderboard</div><h1>CRIMSON'S<br><span>CHALLENGE LIST.</span></h1><p>Your custom home for Geometry Dash's hardest extreme demons. Every entry and placement is managed by you.</p></section>
-<section class="stats"><div class="stat"><strong id="count">0</strong><small>Ranked levels</small></div><div class="stat"><strong>EXTREME</strong><small>Difficulty category</small></div><div class="stat"><strong>CUSTOM</strong><small>Owner-managed rankings</small></div></section>
-<section id="rankings"><div class="section-head"><div><div class="eyebrow">The leaderboard</div><h2>Extreme Demon Rankings</h2><p>Lower rank number means a harder placement.</p></div><span class="status">OWNER-RANKED LIST</span></div><div class="tools"><input id="search" placeholder="Search level, creator, or ID…" oninput="render()"><select id="filter" onchange="render()"><option value="all">All levels</option><option value="verified">Verified</option><option value="unverified">Unverified</option></select></div><div class="list" id="list"></div></section>
-<section class="panel" id="manage"><h2 id="formTitle">Manage the list</h2><p>Add a level or edit an existing entry. Your list is saved in this browser on this device.</p>
+<section class="hero"><div class="eyebrow">Independent Geometry Dash challenge leaderboard</div><h1>CRIMSON'S<br><span>CHALLENGE LIST.</span></h1><p>Your custom home for Geometry Dash challenges. Every entry and placement is managed by you.</p></section>
+<section class="stats"><div class="stat"><strong id="count">0</strong><small>Ranked levels</small></div><div class="stat"><strong>CHALLENGES</strong><small>Custom rankings</small></div><div class="stat"><strong>CUSTOM</strong><small>Owner-managed rankings</small></div></section>
+<section id="rankings"><div class="section-head"><div><div class="eyebrow">The leaderboard</div><h2>Challenge Rankings</h2><p>Lower rank number means a harder placement.</p></div><span class="status">COMMUNITY LEADERBOARD</span></div><div class="tools"><input id="search" placeholder="Search level, creator, or ID…" oninput="render()"><select id="filter" onchange="render()"><option value="all">All levels</option><option value="verified">Verified</option><option value="unverified">Unverified</option></select></div><div class="list" id="list"></div></section>
+<section class="panel" id="manage"><h2>Administrator access</h2><p>Sign in with the list owner's Supabase account to manage the shared rankings. Everyone else can view the leaderboard.</p>
+<div id="loginBox"><form id="loginForm"><div class="formgrid"><div class="field"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="Your admin email"></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Your admin password"></div></div><div class="form-actions"><button class="primary" type="submit">Sign in</button></div></form></div>
+<div id="adminBox" class="hidden"><div class="adminbar"><span class="status verified">Signed in as administrator</span><button type="button" onclick="signOut()">Sign out</button></div><h2 id="formTitle" style="margin-top:18px">Manage challenges</h2>
 <form id="levelForm"><input type="hidden" id="editId"><div class="formgrid">
-<div class="field"><label for="levelName">Level name *</label><input id="levelName" required maxlength="80" placeholder="e.g. Your level"></div>
+<div class="field"><label for="levelName">Challenge name *</label><input id="levelName" required maxlength="80" placeholder="e.g. Your challenge"></div>
 <div class="field"><label for="creator">Creator *</label><input id="creator" required maxlength="80" placeholder="Creator name"></div>
 <div class="field"><label for="levelId">Geometry Dash level ID</label><input id="levelId" inputmode="numeric" maxlength="20" placeholder="Level ID"></div>
 <div class="field"><label for="verStatus">Status</label><select id="verStatus"><option value="Unverified">Unverified</option><option value="Verified">Verified</option><option value="Pending">Pending</option></select></div>
 <div class="field"><label for="rank">Placement *</label><input id="rank" type="number" min="1" step="1" value="1" required></div>
 <div class="field"><label for="proof">Video / proof URL</label><input id="proof" type="url" placeholder="https://…"></div>
 <div class="field wide"><label for="notes">Notes (optional)</label><textarea id="notes" maxlength="400" placeholder="Extra information…"></textarea></div>
-</div><div class="form-actions"><button class="primary" type="submit" id="saveBtn">Add level to list</button><button type="button" onclick="resetForm()">Clear form</button></div><div class="notice" id="formMsg" role="status">Tip: use the up/down controls on each entry to adjust its position quickly.</div></form>
-<div class="adminbar"><button onclick="exportList()">Export list backup</button><button onclick="document.getElementById('importFile').click()">Import backup</button><input class="hidden" id="importFile" type="file" accept="application/json"></div>
-<p class="notice">This is a local prototype: entries are stored in this browser only. Export a backup before switching devices or clearing browser data. There is no shared online database or account login yet.</p>
+</div><div class="form-actions"><button class="primary" type="submit" id="saveBtn">Add challenge</button><button type="button" onclick="resetForm()">Clear form</button></div><div class="notice" id="formMsg" role="status">Changes are saved to the shared online leaderboard.</div></form>
+</div><p class="notice" id="authMsg" role="status">Public rankings are shared from the online database. Only the administrator can make changes.</p>
 </section>
-<section class="panel" id="about"><h2>About Crimson's Challenge List</h2><p>An independent, fan-made Geometry Dash extreme demon ranking project. This site is not affiliated with RobTop Games or the official Geometry Dash team. Rankings are custom placements entered by the list owner, not official community rankings.</p></section>
+<section class="panel" id="about"><h2>About Crimson's Challenge List</h2><p>An independent, fan-made Geometry Dash challenge ranking project. This site is not affiliated with RobTop Games or the official Geometry Dash team. Rankings are custom placements entered by the list owner, not official community rankings.</p></section>
 </main><footer>CRIMSON'S CHALLENGE LIST · CUSTOM EXTREME DEMON RANKINGS</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const KEY='crimsonsCustomDemonList_v1';let levels=[];
-function load(){try{levels=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(levels))levels=[]}catch(e){levels=[]}}
-function save(){localStorage.setItem(KEY,JSON.stringify(levels))}
+// Browser-safe Supabase configuration. The publishable key is intended for public clients;
+// database access is protected by Row Level Security policies.
+const SUPABASE_URL = 'https://gthpegtfcsbcziwomuah.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_tAbLdm2k0s51CJfYxnegMQ_hQOyabuV';
+const ADMIN_UID = '07142ba8-d136-492c-965e-3ceb758d81f5';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let levels = [], isAdmin = false, refreshTimer = null;
+const $ = id => document.getElementById(id);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function ordered(){return [...levels].sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name))}
-function render(){let q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;let arr=ordered().filter(x=>(x.name+' '+x.creator+' '+x.levelId).toLowerCase().includes(q)&&(f==='all'||(f==='verified'?x.status==='Verified':x.status!=='Verified')));document.getElementById('count').textContent=levels.length;document.getElementById('list').innerHTML=arr.length?arr.map(x=>`<article class="level"><div class="rank">#${x.rank}</div><div><h3>${esc(x.name)} <span class="tag">Extreme</span></h3><div class="meta">by <b>${esc(x.creator)}</b>${x.levelId?' · ID '+esc(x.levelId):''} · <span class="status ${x.status.toLowerCase()}">${esc(x.status)}</span>${x.notes?'<br>'+esc(x.notes):''}${x.proof?'<br><a style="color:#ff8994" href="'+esc(x.proof)+'" target="_blank" rel="noopener">Open proof link</a>':''}</div></div><div class="right"><b>RANK #${x.rank}</b><small>Custom placement</small><div class="actions"><button class="small" title="Move up" onclick="move('${x.uid}',-1)">↑</button><button class="small" title="Move down" onclick="move('${x.uid}',1)">↓</button><button class="small" onclick="edit('${x.uid}')">Edit</button><button class="small danger" onclick="removeLevel('${x.uid}')">Delete</button></div></div></article>`).join(''):'<div class="empty"><strong style="display:block;color:#eee;font-size:15px;margin-bottom:4px">The leaderboard is empty</strong>Add your first extreme demon in the Manage List section to create your rankings.</div>'}
-function resetForm(){document.getElementById('levelForm').reset();document.getElementById('editId').value='';document.getElementById('rank').value=Math.max(1,levels.length+1);document.getElementById('formTitle').textContent='Manage the list';document.getElementById('saveBtn').textContent='Add level to list';document.getElementById('formMsg').textContent='Tip: use the up/down controls on each entry to adjust its position quickly.'}
-document.getElementById('levelForm').addEventListener('submit',e=>{e.preventDefault();let uid=document.getElementById('editId').value;let item={uid:uid||('lvl_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),name:document.getElementById('levelName').value.trim(),creator:document.getElementById('creator').value.trim(),levelId:document.getElementById('levelId').value.trim(),status:document.getElementById('verStatus').value,rank:Math.max(1,parseInt(document.getElementById('rank').value)||1),proof:document.getElementById('proof').value.trim(),notes:document.getElementById('notes').value.trim()};if(uid){let i=levels.findIndex(x=>x.uid===uid);if(i>=0)levels[i]=item}else levels.push(item);save();render();resetForm();document.getElementById('formMsg').textContent='Saved! Your custom list has been updated.'});
-function edit(uid){let x=levels.find(a=>a.uid===uid);if(!x)return;document.getElementById('editId').value=x.uid;for(let [id,k] of [['levelName','name'],['creator','creator'],['levelId','levelId'],['verStatus','status'],['rank','rank'],['proof','proof'],['notes','notes']])document.getElementById(id).value=x[k]??'';document.getElementById('formTitle').textContent='Edit: '+x.name;document.getElementById('saveBtn').textContent='Save changes';document.getElementById('formMsg').textContent='Editing this entry.';document.getElementById('manage').scrollIntoView({behavior:'smooth'})}
-function removeLevel(uid){let x=levels.find(a=>a.uid===uid);if(!x||!confirm('Delete "'+x.name+'" from your list?'))return;levels=levels.filter(a=>a.uid!==uid);save();render();if(document.getElementById('editId').value===uid)resetForm()}
-function move(uid,dir){let a=ordered(),i=a.findIndex(x=>x.uid===uid),j=i+dir;if(i<0||j<0||j>=a.length)return;let tmp=a[i].rank;a[i].rank=a[j].rank;a[j].rank=tmp;if(a[i].rank===a[j].rank){a[i].rank=i+1;a[j].rank=j+1}save();render()}
-function exportList(){let blob=new Blob([JSON.stringify(ordered(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='crimsons-demon-list-backup.json';a.click();URL.revokeObjectURL(url)}
-document.getElementById('importFile').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(x=>x&&typeof x.name==='string'&&typeof x.creator==='string'))throw Error();levels=data.map((x,i)=>({uid:String(x.uid||'import_'+Date.now()+'_'+i),name:x.name,creator:x.creator,levelId:String(x.levelId||''),status:['Verified','Pending','Unverified'].includes(x.status)?x.status:'Unverified',rank:Math.max(1,Number(x.rank)||i+1),proof:String(x.proof||''),notes:String(x.notes||'')}));save();render();resetForm();alert('Backup imported!')}catch(err){alert('That file does not look like a valid Crimson Demon List backup.')}e.target.value=''});
-load();resetForm();render();
+function ordered(){return [...levels].sort((a,b)=>Number(a.rank)-Number(b.rank)||a.name.localeCompare(b.name))}
+function render(){
+ const q=$('search').value.toLowerCase(), f=$('filter').value;
+ const arr=ordered().filter(x=>(x.name+' '+x.creator+' '+(x.level_id||'')).toLowerCase().includes(q)&&(f==='all'||(f==='verified'?x.status==='Verified':x.status!=='Verified')));
+ $('count').textContent=levels.length;
+ $('list').innerHTML=arr.length?arr.map(x=>`<article class="level"><div class="rank">#${x.rank}</div><div><h3>${esc(x.name)} <span class="tag">Challenge</span></h3><div class="meta">by <b>${esc(x.creator)}</b>${x.level_id?' · ID '+esc(x.level_id):''} · <span class="status ${String(x.status).toLowerCase()}">${esc(x.status)}</span>${x.notes?'<br>'+esc(x.notes):''}${x.proof_url?'<br><a style="color:#ff8994" href="'+esc(x.proof_url)+'" target="_blank" rel="noopener">Open proof link</a>':''}</div></div><div class="right"><b>RANK #${x.rank}</b><small>Custom placement</small>${isAdmin?`<div class="actions"><button class="small" onclick="move(${x.id},-1)" title="Move up">↑</button><button class="small" onclick="move(${x.id},1)" title="Move down">↓</button><button class="small" onclick="edit(${x.id})">Edit</button><button class="small danger" onclick="removeLevel(${x.id})">Delete</button></div>`:''}</div></article>`).join(''):'<div class="empty"><strong style="display:block;color:#eee;font-size:15px;margin-bottom:4px">No challenges have been added yet</strong>The administrator will add the first entries soon.</div>';
+}
+async function loadLevels(){
+ const {data,error}=await db.from('challenges').select('*').order('rank',{ascending:true});
+ if(error){$('authMsg').textContent='Could not load rankings: '+error.message;return}
+ levels=data||[];render();
+}
+function setAdminUI(user){
+ isAdmin=!!user&&user.id===ADMIN_UID;
+ $('loginBox').classList.toggle('hidden',isAdmin);
+ $('adminBox').classList.toggle('hidden',!isAdmin);
+ $('authMsg').textContent=isAdmin?'You are signed in as the list administrator.':'Public rankings are shared from the online database. Only the administrator can make changes.';
+ render();
+}
+async function checkSession(){const {data:{session}}=await db.auth.getSession();setAdminUI(session?.user||null)}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('authMsg').textContent='Signing in…';const {data,error}=await db.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});if(error){$('authMsg').textContent='Sign-in failed: '+error.message;return}setAdminUI(data.user);$('loginForm').reset()});
+async function signOut(){await db.auth.signOut();setAdminUI(null);resetForm()}
+db.auth.onAuthStateChange((_event,session)=>setAdminUI(session?.user||null));
+function resetForm(){if(!$('levelForm'))return;$('levelForm').reset();$('editId').value='';$('rank').value=Math.max(1,levels.length+1);$('formTitle').textContent='Manage challenges';$('saveBtn').textContent='Add challenge';$('formMsg').textContent='Changes are saved to the shared online leaderboard.'}
+$('levelForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!isAdmin){$('formMsg').textContent='Administrator sign-in required.';return}
+ const id=$('editId').value;
+ const item={name:$('levelName').value.trim(),creator:$('creator').value.trim(),level_id:$('levelId').value.trim()||null,status:$('verStatus').value,rank:Math.max(1,parseInt($('rank').value)||1),proof_url:$('proof').value.trim()||null,notes:$('notes').value.trim()||null};
+ $('saveBtn').disabled=true;$('formMsg').textContent='Saving to shared leaderboard…';
+ const result=id?await db.from('challenges').update(item).eq('id',Number(id)):await db.from('challenges').insert(item);
+ $('saveBtn').disabled=false;
+ if(result.error){$('formMsg').textContent='Could not save: '+result.error.message;return}
+ await loadLevels();resetForm();$('formMsg').textContent='Saved! Everyone can now see the updated ranking.';
+});
+function edit(id){const x=levels.find(a=>a.id===id);if(!x||!isAdmin)return;$('editId').value=x.id;for(const [field,key] of [['levelName','name'],['creator','creator'],['levelId','level_id'],['verStatus','status'],['rank','rank'],['proof','proof_url'],['notes','notes']])$(field).value=x[key]??'';$('formTitle').textContent='Edit: '+x.name;$('saveBtn').textContent='Save changes';$('formMsg').textContent='Editing shared entry.';$('manage').scrollIntoView({behavior:'smooth'})}
+async function removeLevel(id){const x=levels.find(a=>a.id===id);if(!x||!isAdmin||!confirm('Delete "'+x.name+'" from the shared list?'))return;const {error}=await db.from('challenges').delete().eq('id',id);if(error){alert('Could not delete: '+error.message);return}await loadLevels();if(String($('editId').value)===String(id))resetForm()}
+async function move(id,dir){const a=ordered(),i=a.findIndex(x=>x.id===id),j=i+dir;if(i<0||j<0||j>=a.length)return;const first=a[i],second=a[j];const {error:e1}=await db.from('challenges').update({rank:Number(second.rank)}).eq('id',first.id);if(e1){alert('Could not move ranking: '+e1.message);return}const {error:e2}=await db.from('challenges').update({rank:Number(first.rank)}).eq('id',second.id);if(e2){alert('Could not finish moving ranking: '+e2.message);return}await loadLevels()}
+$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+(async()=>{await checkSession();await loadLevels();try{db.channel('public-challenges').on('postgres_changes',{event:'*',schema:'public',table:'challenges'},()=>loadLevels()).subscribe()}catch(e){}refreshTimer=setInterval(loadLevels,20000)})();
 </script></body></html>
