@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crimson's Challenge List — Extreme Demon Rankings</title>
 <meta name="theme-color" content="#0b090b">
-<meta name="description" content="Crimson's Demon List — a custom Geometry Dash extreme demon leaderboard.">
+<meta name="description" content="Crimson's Challenge List — a custom Geometry Dash extreme demon leaderboard.">
 <style>
 :root{--bg:#09090b;--panel:#141417;--panel2:#1b1b20;--red:#e3263b;--red2:#ff5367;--line:#303036;--muted:#a4a4ad;--white:#f5f5f7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4a101c 0,transparent 43%),radial-gradient(ellipse at 100% 55%,#1b0b10 0,transparent 35%),var(--bg);color:var(--white);font:15px/1.55 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
@@ -18,9 +18,9 @@ button,.nav a{border:1px solid var(--line);background:#19191e;color:var(--white)
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style></head>
 <body>
-<header><div class="nav"><div class="brand"><div class="mark">C</div> CRIMSON'S DEMON LIST</div><nav><a href="#rankings">Rankings</a><a href="#manage">Manage list</a><a href="#about">About</a></nav></div></header>
+<header><div class="nav"><div class="brand"><div class="mark">C</div> CRIMSON'S CHALLENGE LIST</div><nav><a href="#rankings">Rankings</a><a href="#manage">Manage list</a><a href="#about">About</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">Independent community leaderboard</div><h1>CRIMSON'S<br><span>DEMON LIST.</span></h1><p>Your custom home for Geometry Dash's hardest extreme demons. Every entry and placement is managed by you.</p></section>
+<section class="hero"><div class="eyebrow">Independent community leaderboard</div><h1>CRIMSON'S<br><span>CHALLENGE LIST.</span></h1><p>Your custom home for Geometry Dash's hardest extreme demons. Every entry and placement is managed by you.</p></section>
 <section class="stats"><div class="stat"><strong id="count">0</strong><small>Ranked levels</small></div><div class="stat"><strong>EXTREME</strong><small>Difficulty category</small></div><div class="stat"><strong>CUSTOM</strong><small>Owner-managed rankings</small></div></section>
 <section id="rankings"><div class="section-head"><div><div class="eyebrow">The leaderboard</div><h2>Extreme Demon Rankings</h2><p>Lower rank number means a harder placement.</p></div><span class="status">OWNER-RANKED LIST</span></div><div class="tools"><input id="search" placeholder="Search level, creator, or ID…" oninput="render()"><select id="filter" onchange="render()"><option value="all">All levels</option><option value="verified">Verified</option><option value="unverified">Unverified</option></select></div><div class="list" id="list"></div></section>
 <section class="panel" id="manage"><h2 id="formTitle">Manage the list</h2><p>Add a level or edit an existing entry. Your list is saved in this browser on this device.</p>
@@ -36,8 +36,8 @@ button,.nav a{border:1px solid var(--line);background:#19191e;color:var(--white)
 <div class="adminbar"><button onclick="exportList()">Export list backup</button><button onclick="document.getElementById('importFile').click()">Import backup</button><input class="hidden" id="importFile" type="file" accept="application/json"></div>
 <p class="notice">This is a local prototype: entries are stored in this browser only. Export a backup before switching devices or clearing browser data. There is no shared online database or account login yet.</p>
 </section>
-<section class="panel" id="about"><h2>About Crimson's Demon List</h2><p>An independent, fan-made Geometry Dash extreme demon ranking project. This site is not affiliated with RobTop Games or the official Geometry Dash team. Rankings are custom placements entered by the list owner, not official community rankings.</p></section>
-</main><footer>CRIMSON'S DEMON LIST · CUSTOM EXTREME DEMON RANKINGS</footer>
+<section class="panel" id="about"><h2>About Crimson's Challenge List</h2><p>An independent, fan-made Geometry Dash extreme demon ranking project. This site is not affiliated with RobTop Games or the official Geometry Dash team. Rankings are custom placements entered by the list owner, not official community rankings.</p></section>
+</main><footer>CRIMSON'S CHALLENGE LIST · CUSTOM EXTREME DEMON RANKINGS</footer>
 <script>
 const KEY='crimsonsCustomDemonList_v1';let levels=[];
 function load(){try{levels=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(levels))levels=[]}catch(e){levels=[]}}
